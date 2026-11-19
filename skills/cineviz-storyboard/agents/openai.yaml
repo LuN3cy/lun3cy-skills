@@ -1,0 +1,4 @@
+interface:
+  display_name: "CineViz 分镜表"
+  short_description: "逐镜首帧，PNG、JPEG、PDF，可复用 CineViz 项目"
+  default_prompt: "使用 $cineviz-storyboard 为本地影片导出分镜表。已有 CineViz 项目时用 --project 核对并复用片源与切点；新分析只使用用户自行合法取得且校验匹配的 CineCut 权重。按要求设置格式、每页镜头数和页面比例。"
