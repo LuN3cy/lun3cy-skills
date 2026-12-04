@@ -1,0 +1,4 @@
+interface:
+  display_name: "lun3cy design"
+  short_description: "Adapt a complete four-page portfolio to your own content"
+  default_prompt: "Use $lun3cy-portfolio to build my own portfolio with the supplied homepage, articles, experience and contact layouts. Keep the design and interactions, use my content, and deliver a local preview."

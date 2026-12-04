@@ -1,0 +1,15 @@
+/* Change these values to customize the visual identity without rewriting layouts.
+   Content, labels, links and ordering belong in content.json.
+   Keep --mobile-island-width large enough for five 44px touch targets. */
+:root {
+  --accent-light: #337653;
+  --accent-dark: #95deb4;
+  --site-width: 1440px;
+  --discovery-width: 576px;
+  --featured-height: 188px;
+  --featured-height-mobile: 176px;
+  --mobile-island-width: 316px; /* Used when music is disabled; music dock fits both controls. */
+  --card-radius: 22px;
+  --sans: Inter, "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
+  --serif: Georgia, "Songti SC", "Noto Serif CJK SC", serif;
+}

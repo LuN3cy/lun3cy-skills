@@ -1,0 +1,489 @@
+{
+  "$schema": "./content.schema.json",
+  "schemaVersion": 1,
+  "defaultLanguage": "zh",
+  "name": "lun3cy design",
+  "logo": "",
+  "location": {
+    "zh": "苏州",
+    "en": "Suzhou"
+  },
+  "email": "hello@example.com",
+  "demo": true,
+  "motto": {
+    "zh": "把日常看慢一点，灵感就会多一点。",
+    "en": "Stay curious. Good things take a little attention."
+  },
+  "mottoAccent": {
+    "zh": "看慢一点",
+    "en": "curious"
+  },
+  "about": {
+    "zh": "这是一个可自定义的跨媒介作品集模板。在这个示例网站里，影像、设计、开发与文字共享同一种好奇心。所有项目和经历均为虚构，可替换为你的内容。",
+    "en": "A customizable multidisciplinary portfolio template. Images, design, code, and writing share the same curiosity. Every project and experience is fictional and ready for your own content."
+  },
+  "availability": {
+    "zh": "正在探索下一件有趣的事",
+    "en": "Open to the next interesting thing"
+  },
+  "contactTitle": {
+    "zh": "聊聊吧",
+    "en": "Say hello"
+  },
+  "contactIntro": {
+    "zh": "聊一个想法，交换一段观察，或者一起做点新东西。",
+    "en": "An idea, an observation, or something new to make together."
+  },
+  "categories": [
+    {
+      "id": "media",
+      "label": {
+        "zh": "影像",
+        "en": "Media"
+      },
+      "hint": {
+        "zh": "观察日常",
+        "en": "Looking closer"
+      },
+      "icon": "film",
+      "route": "work",
+      "filters": [
+        "photography",
+        "film"
+      ]
+    },
+    {
+      "id": "design",
+      "label": {
+        "zh": "设计",
+        "en": "Design"
+      },
+      "hint": {
+        "zh": "让形式有用",
+        "en": "Form with purpose"
+      },
+      "icon": "design",
+      "route": "work",
+      "filters": [
+        "design"
+      ]
+    },
+    {
+      "id": "development",
+      "label": {
+        "zh": "开发",
+        "en": "Build"
+      },
+      "hint": {
+        "zh": "把想法做出来",
+        "en": "Making it work"
+      },
+      "icon": "code",
+      "route": "work",
+      "filters": [
+        "development"
+      ]
+    },
+    {
+      "id": "articles",
+      "label": {
+        "zh": "文章",
+        "en": "Articles"
+      },
+      "hint": {
+        "zh": "留下些人味儿",
+        "en": "A human touch"
+      },
+      "icon": "article",
+      "route": "articles",
+      "filters": []
+    }
+  ],
+  "projectCategories": [
+    {
+      "id": "photography",
+      "label": {
+        "zh": "摄影",
+        "en": "Photo"
+      }
+    },
+    {
+      "id": "film",
+      "label": {
+        "zh": "摄像",
+        "en": "Film"
+      }
+    },
+    {
+      "id": "design",
+      "label": {
+        "zh": "设计",
+        "en": "Design"
+      }
+    },
+    {
+      "id": "development",
+      "label": {
+        "zh": "开发",
+        "en": "Build"
+      }
+    }
+  ],
+  "projects": [
+    {
+      "id": "tide-atlas",
+      "title": {
+        "zh": "潮汐图谱",
+        "en": "Tide Atlas"
+      },
+      "category": "design",
+      "summary": {
+        "zh": "把海边的一天，整理成一套会呼吸的视觉语言。",
+        "en": "A visual language for one changing day beside the sea."
+      },
+      "detail": {
+        "zh": "这是一个虚构的视觉系统示例。以潮汐曲线、海风与晨昏的颜色为线索，探索品牌如何传达平静与变化。\n\n你可以替换标题、简介、角色与图片，卡片比例和详情布局会保持一致。",
+        "en": "A fictional identity study inspired by tidal curves, sea breezes, and changing daylight.\n\nReplace the title, summary, role, and images while keeping the same card and preview layout."
+      },
+      "cover": "media/tide.svg",
+      "coverFit": "contain",
+      "gallery": [
+        "media/study-01.svg",
+        "media/study-02.svg",
+        "media/study-03.svg",
+        "media/study-04.svg",
+        "media/study-05.svg",
+        "media/study-06.svg",
+        "media/study-07.svg",
+        "media/study-08.svg",
+        "media/study-09.svg",
+        "media/study-10.svg",
+        "media/study-11.svg",
+        "media/study-12.svg"
+      ],
+      "url": "",
+      "date": "2026-08",
+      "role": {
+        "zh": "视觉系统 / 信息设计",
+        "en": "Visual identity / Information design"
+      },
+      "featured": true
+    },
+    {
+      "id": "slow-notes",
+      "title": {
+        "zh": "Slow Notes",
+        "en": "Slow Notes"
+      },
+      "category": "development",
+      "summary": {
+        "zh": "一个留白多一点、提醒少一点的记录小工具。",
+        "en": "A quiet little place for thoughts, with a little more room."
+      },
+      "detail": {
+        "zh": "这是一个可直接嵌入预览的本地交互示例。点击演示中的色块，选择今天的笔记背景。\n\n将 demo 字段换成自己的应用地址，即可默认载入演示；URL字段可保留完整页面入口。",
+        "en": "A working local demo, embedded automatically. Choose a colour in the preview to change the note background.\n\nReplace the demo URL with your own application and retain a separate full-page link."
+      },
+      "cover": "media/quiet.svg",
+      "demo": "demo.html",
+      "url": "demo.html",
+      "date": "2026-07",
+      "role": {
+        "zh": "交互 / 前端开发",
+        "en": "Interaction / Front-end development"
+      },
+      "featured": true
+    },
+    {
+      "id": "field-journal",
+      "title": {
+        "zh": "途中，停一下",
+        "en": "A Pause Along the Way"
+      },
+      "category": "photography",
+      "summary": {
+        "zh": "一些暂时没有答案的风景与细节。",
+        "en": "A small collection of scenes without immediate answers."
+      },
+      "detail": {
+        "zh": "虚构摄影项目，用原创抽象图替代真实照片，方便你检查不同图片比例的显示方式。\n\n图库中包含横向与纵向图片，切换时画框高度保持一致。",
+        "en": "A fictional photography project using original abstract studies. The gallery includes landscape and portrait images within one steady media stage."
+      },
+      "cover": "media/field.svg",
+      "gallery": [
+        "media/field.svg",
+        "media/study-06.svg",
+        "media/study-09.svg",
+        "media/study-04.svg"
+      ],
+      "url": "",
+      "date": "2026-05",
+      "role": {
+        "zh": "摄影 / 编排",
+        "en": "Photography / Editing"
+      },
+      "featured": true
+    },
+    {
+      "id": "small-exhibition",
+      "title": {
+        "zh": "一间小展厅",
+        "en": "A Small Exhibition"
+      },
+      "category": "design",
+      "summary": {
+        "zh": "为一场想象中的展览设计可延展的秩序。",
+        "en": "A flexible system for an imagined exhibition."
+      },
+      "detail": {
+        "zh": "这是一个虚构展览的版式研究。字重、留白与颜色的变化，让相同的信息可以有不同的观看节奏。",
+        "en": "A fictional exhibition layout study. Weight, space, and colour give the same information different rhythms."
+      },
+      "cover": "media/prism.svg",
+      "gallery": [
+        "media/prism.svg",
+        "media/study-03.svg",
+        "media/study-10.svg"
+      ],
+      "url": "",
+      "date": "2026-03",
+      "role": {
+        "zh": "平面设计 / 动态系统",
+        "en": "Graphic design / Motion system"
+      },
+      "featured": false
+    },
+    {
+      "id": "orbit-study",
+      "title": {
+        "zh": "绕一小圈",
+        "en": "A Small Orbit"
+      },
+      "category": "film",
+      "summary": {
+        "zh": "从重复里，寻找一点不一样。",
+        "en": "Finding a small difference inside repetition."
+      },
+      "detail": {
+        "zh": "这是影像栏目中的虚构项目示例，暂以分镜图展示。添加自己的 video 字段即可使用不自动播放的视频预览。第三方网页播放器可放入 demo，并保留原链接。",
+        "en": "A fictional motion study, shown as storyboard images. Add your own video URL for a contained, non-autoplay player. A third-party web player can use demo plus an original link."
+      },
+      "cover": "media/orbit.svg",
+      "gallery": [
+        "media/orbit.svg",
+        "media/study-04.svg",
+        "media/study-08.svg"
+      ],
+      "url": "",
+      "date": "2025-12",
+      "role": {
+        "zh": "分镜 / 动效",
+        "en": "Storyboard / Motion"
+      },
+      "featured": false
+    },
+    {
+      "id": "type-garden",
+      "title": {
+        "zh": "字的花园",
+        "en": "Type Garden"
+      },
+      "category": "design",
+      "summary": {
+        "zh": "在网格里，种下一点不规整。",
+        "en": "A little irregularity inside the grid."
+      },
+      "detail": {
+        "zh": "虚构字体与版式实验。这里的图像均为模板自产的 SVG，不含原网站的个人素材。",
+        "en": "A fictional typography and layout experiment. Every illustration in this starter is an original SVG and contains no source-site personal media."
+      },
+      "cover": "media/type.svg",
+      "gallery": [
+        "media/type.svg",
+        "media/study-02.svg"
+      ],
+      "url": "",
+      "date": "2025-10",
+      "role": {
+        "zh": "字体编排 / 视觉实验",
+        "en": "Typography / Visual experiment"
+      },
+      "featured": false
+    }
+  ],
+  "articleCategories": [
+    {
+      "id": "observation",
+      "label": {
+        "zh": "观察",
+        "en": "Observations"
+      },
+      "description": {
+        "zh": "慢一点看",
+        "en": "Looking closer"
+      }
+    },
+    {
+      "id": "process",
+      "label": {
+        "zh": "过程",
+        "en": "Process"
+      },
+      "description": {
+        "zh": "设计怎么发生",
+        "en": "How work takes shape"
+      }
+    },
+    {
+      "id": "notes",
+      "label": {
+        "zh": "随记",
+        "en": "Notes"
+      },
+      "description": {
+        "zh": "路上的小事",
+        "en": "Small things along the way"
+      }
+    }
+  ],
+  "articles": [
+    {
+      "id": "looking-closely",
+      "title": {
+        "zh": "看见之前，先停一停",
+        "en": "Pause Before You See"
+      },
+      "category": "observation",
+      "date": "2026-09-16",
+      "cover": "media/field.svg",
+      "url": "articles/looking-closely.html"
+    },
+    {
+      "id": "useful-space",
+      "title": {
+        "zh": "留白也在工作",
+        "en": "Space Is Doing Something"
+      },
+      "category": "process",
+      "date": "2026-07-03",
+      "cover": "media/prism.svg",
+      "url": "articles/useful-space.html"
+    },
+    {
+      "id": "unfinished-thought",
+      "title": {
+        "zh": "记录一个还没想完的念头",
+        "en": "A Thought, Still in Progress"
+      },
+      "category": "notes",
+      "date": "2026-04-21",
+      "cover": "media/quiet.svg",
+      "url": "articles/unfinished-thought.html"
+    }
+  ],
+  "experiences": [
+    {
+      "id": "independent-practice",
+      "institution": {
+        "zh": "独立创作练习",
+        "en": "Independent Practice"
+      },
+      "year": {
+        "zh": "2025 — 至今",
+        "en": "2025 — Present"
+      },
+      "title": {
+        "zh": "跨媒介设计 · 虚构示例",
+        "en": "Multidisciplinary design · Demo"
+      },
+      "description": {
+        "zh": "围绕日常观察，持续完成小型视觉与交互项目。这是一条可替换的虚构经历，展示较长介绍在时间轴里的排布。",
+        "en": "Small visual and interactive projects inspired by everyday observations. A fictional experience entry showing how longer descriptions fit the timeline."
+      }
+    },
+    {
+      "id": "studio-example",
+      "institution": {
+        "zh": "一间示例工作室",
+        "en": "An Example Studio"
+      },
+      "year": "2023 — 2025",
+      "title": {
+        "zh": "视觉设计 · 虚构示例",
+        "en": "Visual design · Demo"
+      },
+      "description": {
+        "zh": "参与想象中的展览视觉、内容编排与数字体验。这里不代表任何真实任职或教育背景。",
+        "en": "Imagined exhibition identities, editorial systems, and digital experiences. This is not a claim of real employment or education."
+      }
+    }
+  ],
+  "honors": [
+    {
+      "zh": "示例展览 · 视觉表达提名（虚构）",
+      "en": "Example exhibition · Visual expression nomination (fictional)"
+    },
+    {
+      "zh": "示例开放计划 · 创作支持（虚构）",
+      "en": "Example open programme · Creative support (fictional)"
+    }
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/",
+      "icon": "github",
+      "color": "#6b70b8"
+    },
+    {
+      "label": {
+        "zh": "作品档案",
+        "en": "Archive"
+      },
+      "url": "https://example.com/archive",
+      "icon": "film",
+      "color": "#4385b6"
+    },
+    {
+      "label": {
+        "zh": "随笔",
+        "en": "Journal"
+      },
+      "url": "https://example.com/journal",
+      "icon": "article",
+      "color": "#bd6c55"
+    },
+    {
+      "label": {
+        "zh": "交流",
+        "en": "Say hi"
+      },
+      "url": "mailto:hello@example.com",
+      "icon": "message",
+      "color": "#4b9b6c"
+    }
+  ],
+  "music": {
+    "enabled": true,
+    "invitation": true,
+    "tracks": [
+      {
+        "title": {
+          "zh": "一小段安静",
+          "en": "A Little Quiet"
+        },
+        "artist": {
+          "zh": "原创合成音景 · 8秒循环",
+          "en": "Original synthesized soundscape · 8s loop"
+        },
+        "audio": "media/ambient-demo.wav",
+        "cover": "media/quiet.svg"
+      }
+    ]
+  },
+  "wordmarkCase": "preserve",
+  "headerAction": {
+    "label": "Skill",
+    "url": "skill.html"
+  }
+}

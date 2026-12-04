@@ -22,3 +22,15 @@ npx skills add LuN3cy/lun3cy-skills --skill cineviz-storyboard
 - **只有原片**：自动切镜需要你有权使用的兼容 CineCut 模型。在本机设置 `CINECUT_MODEL_DIR` 后运行。公开安装包仅包含运行程序和字体。
 
 [查看用法、参数和输入要求](skills/cineviz-storyboard/SKILL.md)
+
+## lun3cy design 网站设计 Skill
+
+在目标项目目录运行，按提示选择你使用的 Agent：
+
+```sh
+npx skills add LuN3cy/lun3cy-skills --skill lun3cy-portfolio
+```
+
+包含首页、文章、经历、联系四个页面，以及作品筛选、详情预览和可选音乐播放器。用 `content.json` 替换示例内容，用 `customize.css` 调整主题。
+
+[查看 Skill 与使用说明](skills/lun3cy-portfolio/SKILL.md) · [查看模板预览](https://lun3cy.top/template-preview/)
