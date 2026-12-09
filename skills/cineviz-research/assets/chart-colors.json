@@ -1,0 +1,30 @@
+{
+  "accent": "#4b5387",
+  "rule": "#dce1ef",
+  "surface": "#f7f8fc",
+  "missing": "#d7dbe4",
+  "scale": {
+    "ews": "#536e9b",
+    "ws": "#6887ae",
+    "fs": "#7c9dba",
+    "ms": "#a3b3a8",
+    "mcu": "#c6ad88",
+    "cu": "#bc866e",
+    "ecu": "#9c655f",
+    "unknown": "#c1bacb",
+    "na": "#ded9e2",
+    "missing": "#e7e3eb",
+    "mixed": "#9a86b7",
+    "conflict": "#bc6275"
+  },
+  "motion": [
+    "#5c9187",
+    "#7ea99c",
+    "#9dbbab",
+    "#b1c3aa",
+    "#8ba7bc",
+    "#9c9cbd",
+    "#b5a4c5",
+    "#c1ab9d"
+  ]
+}

@@ -1,0 +1,283 @@
+{
+  "rhythm": {
+    "trackId": "shots",
+    "track": "分镜",
+    "kind": "bars",
+    "view": "剪辑节奏",
+    "dimension": "剪辑",
+    "metric": "shot-count"
+  },
+  "shot-length": {
+    "trackId": "shots",
+    "track": "分镜",
+    "kind": "histogram",
+    "view": "镜头时长分布",
+    "dimension": "剪辑",
+    "metric": "shot-count"
+  },
+  "shot-trend": {
+    "trackId": "shots",
+    "track": "分镜",
+    "kind": "shot-trend",
+    "view": "镜长时序与趋势",
+    "dimension": "剪辑",
+    "metric": "shot-count"
+  },
+  "shot-heatmap": {
+    "trackId": "shots",
+    "track": "分镜",
+    "kind": "heatmap",
+    "view": "镜头时长热力图",
+    "dimension": "剪辑",
+    "metric": "shot-count"
+  },
+  "rhythm-series": {
+    "trackId": "rhythm",
+    "track": "切点密度",
+    "kind": "line",
+    "view": "切点密度曲线",
+    "description": "按原片时码绘制每分钟切点数",
+    "dimension": "剪辑",
+    "metric": "shot-count"
+  },
+  "length-transition": {
+    "trackId": "shots",
+    "track": "分镜",
+    "kind": "length-transition",
+    "view": "镜长转移",
+    "dimension": "剪辑",
+    "metric": "shot-count"
+  },
+  "contact-sheet": {
+    "trackId": "shots",
+    "track": "分镜",
+    "kind": "frames",
+    "view": "分镜图",
+    "dimension": "剪辑",
+    "metric": "shot-count"
+  },
+  "transitions": {
+    "trackId": "coding:transition",
+    "track": "手标转场",
+    "kind": "distribution",
+    "view": "转场分布",
+    "dimension": "剪辑",
+    "metric": "transitions"
+  },
+  "palette": {
+    "trackId": "shot-color",
+    "track": "色彩",
+    "kind": "strip",
+    "view": "色彩条形码",
+    "description": "每镜一块主色，宽度按镜长",
+    "dimension": "画面",
+    "metric": "palette"
+  },
+  "color-ring": {
+    "trackId": "shot-color",
+    "track": "色彩",
+    "kind": "ring",
+    "view": "色彩指纹",
+    "dimension": "画面",
+    "metric": "palette"
+  },
+  "color-polar": {
+    "trackId": "shot-color",
+    "track": "色彩",
+    "kind": "polar",
+    "view": "色彩雷达图",
+    "dimension": "画面",
+    "metric": "palette"
+  },
+  "brightness": {
+    "trackId": "lighting-level",
+    "track": "镜内明度",
+    "kind": "line",
+    "view": "明度曲线",
+    "dimension": "画面",
+    "metric": "palette"
+  },
+  "contrast": {
+    "trackId": "visual-features",
+    "track": "明暗反差",
+    "kind": "line",
+    "view": "反差曲线",
+    "dimension": "画面",
+    "metric": "palette"
+  },
+  "scale-ribbon": {
+    "trackId": "coding:scale",
+    "track": "景别",
+    "kind": "scale-ribbon",
+    "view": "景别时序占比",
+    "description": "看全片占比和各时段的景别变化",
+    "dimension": "画面",
+    "metric": "scale"
+  },
+  "scale-transition": {
+    "trackId": "coding:scale",
+    "track": "景别",
+    "kind": "scale-transition",
+    "view": "相邻景别转移",
+    "description": "看前一镜的景别如何转到下一镜",
+    "dimension": "画面",
+    "metric": "scale"
+  },
+  "scale": {
+    "trackId": "coding:scale",
+    "track": "景别",
+    "kind": "distribution",
+    "view": "景别分布图",
+    "description": "比较各景别在标注中的占比",
+    "dimension": "画面",
+    "metric": "scale"
+  },
+  "composition-distribution": {
+    "trackId": "coding:composition",
+    "track": "构图",
+    "kind": "distribution",
+    "view": "构图类型分布",
+    "dimension": "画面",
+    "metric": "composition"
+  },
+  "motion-flow": {
+    "trackId": "coding:motion",
+    "track": "运镜",
+    "kind": "motion-flow",
+    "view": "运镜五维分布",
+    "description": "比较机位、运动、方向、载体和速率的标注占比",
+    "dimension": "画面",
+    "metric": "motion"
+  },
+  "setting-distribution": {
+    "trackId": "coding:setting",
+    "track": "场景空间",
+    "kind": "distribution",
+    "view": "场景占比图",
+    "dimension": "画面",
+    "metric": "setting"
+  },
+  "person-relations": {
+    "trackId": "coding:person",
+    "track": "人物",
+    "kind": "person-relations",
+    "view": "关系图",
+    "description": "手动连接人物，在连线上记录关系",
+    "dimension": "画面",
+    "metric": "person"
+  },
+  "person-cooccurrence": {
+    "trackId": "coding:person",
+    "track": "人物",
+    "kind": "person-cooccurrence",
+    "view": "伴随出现统计",
+    "description": "比较各组人物同镜出现的镜头数，点击回看",
+    "dimension": "画面",
+    "metric": "person"
+  },
+  "action-table": {
+    "trackId": "coding:action",
+    "track": "动作",
+    "kind": "table",
+    "view": "动作记录表",
+    "description": "按时码查找记录与来源",
+    "dimension": "画面",
+    "metric": "action"
+  },
+  "sound": {
+    "trackId": "sound",
+    "track": "音量",
+    "kind": "waveform",
+    "view": "音频波形",
+    "dimension": "声音",
+    "metric": "sound"
+  },
+  "bgm-table": {
+    "trackId": "coding:bgm",
+    "track": "BGM",
+    "kind": "table",
+    "view": "BGM 曲目表",
+    "description": "按序号查看曲名、作者与出现时间",
+    "dimension": "声音",
+    "metric": "bgm"
+  },
+  "dialogue-table": {
+    "trackId": "coding:dialogue",
+    "track": "对白",
+    "kind": "table",
+    "view": "对白记录表",
+    "description": "按人物筛选台词与出现时间",
+    "dimension": "声音",
+    "metric": "dialogue"
+  },
+  "dialogue-length": {
+    "trackId": "coding:dialogue",
+    "track": "对白",
+    "kind": "distribution",
+    "view": "文本长度分布",
+    "description": "按字数区间统计对白条数",
+    "dimension": "声音",
+    "metric": "dialogue"
+  },
+  "dialogue-words": {
+    "trackId": "coding:dialogue",
+    "track": "对白",
+    "kind": "word-cloud",
+    "view": "对白词云",
+    "description": "按出现频次显示对白中的常用词",
+    "dimension": "声音",
+    "metric": "dialogue"
+  },
+  "ambience-table": {
+    "trackId": "coding:ambience",
+    "track": "环境音",
+    "kind": "table",
+    "view": "环境音明细表",
+    "description": "按时码查找记录与来源",
+    "dimension": "声音",
+    "metric": "ambience"
+  },
+  "ambience-distribution": {
+    "trackId": "coding:ambience",
+    "track": "环境音",
+    "kind": "distribution",
+    "view": "环境音种类分布",
+    "dimension": "声音",
+    "metric": "ambience"
+  },
+  "sfx-table": {
+    "trackId": "coding:sfx",
+    "track": "特殊音效",
+    "kind": "table",
+    "view": "特殊音效明细表",
+    "description": "按时码查找记录与来源",
+    "dimension": "声音",
+    "metric": "sfx"
+  },
+  "chapter-table": {
+    "trackId": "coding:chapter",
+    "track": "章节段落",
+    "kind": "table",
+    "view": "章节时间轴",
+    "description": "沿时间轴查看章节的起止和持续时间",
+    "dimension": "解释层",
+    "metric": "chapter"
+  },
+  "key-passage-table": {
+    "trackId": "coding:key-passage",
+    "track": "高光点",
+    "kind": "table",
+    "view": "高光点分布",
+    "description": "沿时间轴查看高光点与平均出现间隔",
+    "dimension": "解释层",
+    "metric": "key-passage"
+  },
+  "emotion-distribution": {
+    "trackId": "coding:audience-emotion",
+    "track": "情绪感受",
+    "kind": "distribution",
+    "view": "类别分布",
+    "dimension": "解释层",
+    "metric": "audience-emotion"
+  }
+}

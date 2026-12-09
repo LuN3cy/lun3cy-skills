@@ -2,6 +2,16 @@
 
 LuN3cy 的个人 Agent Skill 库。每个 Skill 放在 `skills/` 下，可单独安装到当前项目。
 
+## CineViz 一键全量拉片
+
+在项目目录运行，选择使用的 Agent。
+
+```sh
+npx skills add LuN3cy/lun3cy-skills --skill cineviz-research
+```
+
+提供影片或已有 CineViz 项目，按随包的 `assets/plan.json` 分析 17 条预设轨道和 33 个图表，交付可回导的项目、图表数据及 HTML、PDF 报告。分镜取帧需要原片。[查看运行环境和使用步骤](skills/cineviz-research/SKILL.md)
+
 ## 安装一键解析分镜
 
 在项目目录运行以下命令，按提示选择使用的 Agent。需要 Node.js 22.20 或更新版本。
