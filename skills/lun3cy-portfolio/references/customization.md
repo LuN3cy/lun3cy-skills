@@ -2,6 +2,10 @@
 
 The starter is a complete static site, not a connection to the author's website. Its four routes share one visual system. The default showcase is named lun3cy design. Its projects and experience are fictional examples and should be replaced before presenting the result as someone's personal portfolio.
 
+## Typography
+
+The starter loads the bundled Google Sans Latin subsets locally. The motto and discovery hints can use the bundled Noto Serif SC accent glyphs, with Georgia and system Chinese serif fallbacks for other text. The email uses the upright serif stack. The Chinese UI prefers an installed OPPO Sans and then available system Chinese sans fonts. Get OPPO Sans separately from the [OPPO developer site](https://open.oppomobile.com/new/developmentDoc/info?id=13223). To use your own licensed webfonts, declare them in customize.css and adjust the font variables there. Font notices are in the fonts directory.
+
 ## Files and responsibilities
 
 | File | What to change |

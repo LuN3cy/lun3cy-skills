@@ -2,7 +2,7 @@
 name: lun3cy-portfolio
 description: "Build or adapt a complete personal portfolio in the LuN3cy design style with a compact centered homepage, featured frames and project cards, articles, experience, contact, split previews and bottom navigation. Use the recipient's own content and configurable theme; includes a standalone runnable starter and optional music controls."
 metadata:
-  version: "1.0.3"
+  version: "1.0.4"
 ---
 
 # lun3cy design
@@ -35,7 +35,7 @@ Use [the customization guide](references/customization.md) for the data map and 
 
 ## Shared visual rules
 
-Default to near-white, near-black, quiet gray and a small green accent. Use the semantic tokens in customize.css for custom colors and dimensions instead of changing many selectors. Preserve contrast in both themes. Sans-serif carries interface labels and primary information; serif is a restrained partner for motto accents, hover hints and email, not a standalone heading system. The starter uses system fonts; it does not redistribute the author's custom font files.
+Default to near-white, near-black, quiet gray and a small green accent. Use the semantic tokens in customize.css for custom colors and dimensions instead of changing many selectors. Preserve contrast in both themes. Sans-serif carries interface labels and primary information; serif is a restrained partner for motto accents, hover hints and email, not a standalone heading system. The starter self-hosts Google Sans for Latin UI text and the wordmark. Keep upright serif accents for the motto, discovery hints and email in both languages. It includes small Noto Serif SC accent subsets and uses system Chinese fonts for broader character coverage. Use customize.css to configure font stacks.
 
 Use one quiet rounded edge per surface, especially in dark mode. Avoid bright fallback art under loaded covers, stacked translucent borders, inset white highlights or halos around flat cards. Cards use opaque surfaces; light glass is reserved for floating controls. Keep rounded clips stable at fractional widths rather than applying global GPU transforms to mask artifacts. Cached/fast images should appear sharp directly; a genuine slow image may use a small fixed-size mosaic fading into a sharp image, without full-image blur/zoom on refresh. Do not add a fake loading delay.
 

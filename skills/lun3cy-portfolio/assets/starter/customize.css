@@ -10,6 +10,8 @@
   --featured-height-mobile: 176px;
   --mobile-island-width: 316px; /* Used when music is disabled; music dock fits both controls. */
   --card-radius: 22px;
-  --sans: Inter, "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
+  --sans: "Google Sans", "OPPO Sans 4.0", "OPPO Sans", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
   --serif: Georgia, "Songti SC", "Noto Serif CJK SC", serif;
+  --motto-serif: MottoSerif, var(--serif);
+  --hint-serif: HintSerif, var(--serif);
 }
