@@ -1,6 +1,7 @@
+import { frameSink } from './gallery.mjs';
 import { createServer } from 'node:http';
 import { createReadStream } from 'node:fs';
-import { lstat, stat, writeFile, readFile, mkdir, mkdtemp, rm, rmdir, unlink } from 'node:fs/promises';
+import { open, lstat, stat, writeFile, readFile, mkdir, mkdtemp, rm, rmdir, unlink } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { extname, resolve, sep, join } from 'node:path';
@@ -16,15 +17,15 @@ const isColor = profile === 'color', isStoryboard = profile === 'storyboard';
 const { positionals, values } = parseArgs({ allowPositionals: true, options: { help: {type:'boolean'}, ...(isColor ? {
     project: {type:'string'}, svg: {type:'string'}, interval: {type:'string',default:'5'}, mode: {type:'string',default:'flat'},
     amplitude: {type:'string',default:'1'}, pulse: {type:'string',default:'0'}
-} : isStoryboard ? {project:{type:'string'},format:{type:'string',default:'png'},'per-page':{type:'string',default:'15'},'page-ratio':{type:'string',default:'auto'}} : {}) } });
+} : isStoryboard ? {'keep-frames':{type:'boolean'},project:{type:'string'},format:{type:'string',default:'png'},'per-page':{type:'string',default:'15'},'page-ratio':{type:'string',default:'auto'}} : {}) } });
 if (values.help || positionals.length !== 2) {
-    console.error('node scripts/run.mjs INPUT_VIDEO ' + (isStoryboard ? 'NEW_OUTPUT_DIRECTORY [--project CINEVIZ_JSON] [--format png|jpeg|pdf|all] [--per-page 1..60] [--page-ratio auto|W:H]' : 'OUTPUT_JSON') + (isColor ? ' [--project CINEVIZ_JSON] [--svg OUTPUT_SVG] [--mode flat|duration] [--amplitude 0..1] [--pulse 0..1] [--interval SECONDS]' : ''));
+    console.error('node scripts/run.mjs INPUT_VIDEO ' + (isStoryboard ? 'NEW_OUTPUT_DIRECTORY [--project CINEVIZ_JSON] [--format png|jpeg|pdf|html|all] [--keep-frames] [--per-page 1..60] [--page-ratio auto|W:H]' : 'OUTPUT_JSON') + (isColor ? ' [--project CINEVIZ_JSON] [--svg OUTPUT_SVG] [--mode flat|duration] [--amplitude 0..1] [--pulse 0..1] [--interval SECONDS]' : ''));
     process.exit(values.help ? 0 : 2);
 }
 const [film, output] = positionals.map(value => resolve(value));
 const svgOutput = values.svg && resolve(values.svg);
 const options = isStoryboard ? {format:values.format, perPage:Number(values['per-page']), pageRatio:values['page-ratio'].trim()} : {interval:Number(values.interval), mode:values.mode, amplitude:Number(values.amplitude), pulse:Number(values.pulse)};
-if (isStoryboard && !['png','jpeg','pdf','all'].includes(options.format)) throw Error('导出格式必须为 png、jpeg、pdf 或 all。');
+if (isStoryboard && !['png','jpeg','pdf','html','all'].includes(options.format)) throw Error('导出格式必须为 png、jpeg、pdf、html 或 all。');
 if (isStoryboard) {
     if (!/^\d+$/.test(values['per-page']) || !Number.isSafeInteger(options.perPage) || options.perPage < 1 || options.perPage > 60) throw Error('每页镜头数必须为 1–60 的整数。');
     if (options.pageRatio !== 'auto') {
@@ -82,11 +83,17 @@ const server = createServer(async (req, res) => {
 });
 let browser, staging;
 let reserved = false, complete = false;
-const written = [];
+const written = [], directories = [];
+async function mkdirOutput(name) {
+    const dir = join(output,name);
+    await mkdir(dir);
+    directories.push(dir);
+}
 async function outputFile(name, data) {
     const path = join(output, name);
-    await writeFile(path, data, {flag:'wx'});
+    const handle = await open(path,'wx');
     written.push(path);
+    try { await handle.writeFile(data); } finally { await handle.close(); }
     return path;
 }
 try {
@@ -106,6 +113,8 @@ try {
     });
     const page = await context.newPage();
     const pages = new Map();
+    const frames = frameSink(staging);
+    if (isStoryboard) await page.exposeFunction('writeStoryboardFrame',frames.save);
     if (isStoryboard) await page.exposeFunction('writeStoryboardPage', async payload => {
         if (!Number.isSafeInteger(payload.page) || payload.page < 1 || pages.has(payload.page)) throw Error('分镜页编号重复或无效。');
         pages.set(payload.page, true);
@@ -138,6 +147,9 @@ try {
     }, options);
     if (isStoryboard) {
         const { storyboard } = result;
+        if (options.format === 'html') {
+            for (let i=1; i<=storyboard.pages; i++) pages.set(i,[]);
+        }
         if (pages.size !== storyboard.pages || Array.from({length:storyboard.pages}, (_, i) => i + 1).some(number => !Array.isArray(pages.get(number)))) throw Error('分镜导出页不完整。');
         const exports = Array.from({length:storyboard.pages}, (_, i) => ({page:i + 1, files:pages.get(i + 1).map(path => path.slice(output.length + 1))}));
         if (['pdf','all'].includes(options.format)) {
@@ -150,9 +162,10 @@ try {
             await outputFile('storyboard.pdf', pdf);
             await print.close();
         }
+        await frames.finish(storyboard,output,outputFile,mkdirOutput,written,values['keep-frames'],result.json);
         await outputFile('film.cineviz.json', JSON.stringify(result.json));
         await outputFile('storyboard.json', JSON.stringify({...storyboard,exports,pdf:['pdf','all'].includes(options.format) ? 'storyboard.pdf' : undefined}, null, 2) + '\n');
-        console.log(JSON.stringify({output, format:options.format, perPage:storyboard.perPage, pageRatio:storyboard.pageRatio, columns:storyboard.columns, rows:storyboard.rows, font:storyboard.font.family, cuts:result.json.detection.cuts.length, shots:result.json.shots.length, pages:storyboard.pages, samples:storyboard.samples.length}));
+        console.log(JSON.stringify({output, format:options.format, perPage:storyboard.perPage, pageRatio:storyboard.pageRatio, columns:storyboard.columns, rows:storyboard.rows, font:storyboard.font.family, cuts:result.json.detection.cuts.length, shots:result.json.shots.length, pages:storyboard.pages, samples:storyboard.samples.length,gallery:storyboard.gallery}));
     } else {
         await writeFile(output, JSON.stringify(result.json), {flag:'wx'});
         if (svgOutput) await writeFile(svgOutput, result.svg, {flag:'wx'});
@@ -164,6 +177,7 @@ try {
     if (staging) await rm(staging, {recursive:true,force:true});
     if (reserved && !complete) {
         for (const path of written) await unlink(path).catch(() => {});
+        for (const dir of directories) await rmdir(dir).catch(() => {});
         await rmdir(output).catch(() => {});
     }
 }

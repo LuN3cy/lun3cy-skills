@@ -26,3 +26,9 @@ python3 tools/film-skills/export-public.py \
 The exporter verifies the archive checksum, rebuilds the public entry, extracts only the allowlist, rejects model/video/archive files and symlinks, and creates `runtime-integrity.json`. The original local ZIP remains unchanged. Documentation and `scripts/verify-runtime.mjs` are maintained alongside that export.
 
 Run `node scripts/verify-runtime.mjs` to verify all selected files against the recorded SHA-256 inventory. This verifies package integrity and weight exclusion; it does not claim a model accuracy benchmark or a completed film analysis.
+
+## Full-resolution storyboard export
+
+The original archive digest identifies the base distribution. For the gallery update, the matching checkout reproduced the original run.js byte-for-byte before replacing tools/film-skills/storyboard.ts with the source snapshot in sources/. Run node tools/film-skills/build.mjs storyboard OUTPUT --public there and use the generated run.js. The worker, model manifest, sheet fonts and runtime dependencies remain unchanged. The Node runner uses the vendored Playwright bundle's yazl to stream PNGs to ZIP. The HTML template and gallery writer live in scripts/. Refresh their inventory entries and run the integrity check before packaging.
+
+The offline viewer uses the CineViz wordmark and CVBoard, a renamed subset of Douyin Sans Bold for fixed headings (see licenses/DouyinSans-OFL.txt). Shot colors come from the matching film project.

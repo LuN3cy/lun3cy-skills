@@ -26,7 +26,7 @@ npx skills add LuN3cy/lun3cy-skills --skill cineviz-storyboard
 
 ## CineViz 一键解析分镜
 
-从每个镜头取首帧，白底分镜表仅标镜号与起止时间。可选择 PNG、JPEG 或 PDF、每页 1–60 镜及自定义页面比例。需要本机 Chrome 或兼容 Chromium。
+从每个镜头取首帧，白底分镜表仅标镜号与起止时间。每次都交付原尺寸首帧 PNG 压缩包和可离线查看、复制、下载原图的 HTML 逐镜表。可额外生成 PNG、JPEG 或 PDF 拼图，每页 1–60 镜，支持自定义页面比例。需要本机 Chrome 或兼容 Chromium。
 
 - **已有 CineViz 项目**：提供原片与匹配的镜头项目 JSON，直接导出分镜表。
 - **只有原片**：自动切镜需要你有权使用的兼容 CineCut 模型。在本机设置 `CINECUT_MODEL_DIR` 后运行。公开安装包仅包含运行程序和字体。

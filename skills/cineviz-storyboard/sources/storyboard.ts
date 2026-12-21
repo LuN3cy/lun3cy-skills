@@ -1,7 +1,7 @@
 import { analyzeFilm, createAgentPlan, parseProject, reattachFilm, type FilmResult } from '../../redesign-fusion/engine';
 import { decodeMp4RGB } from '../../services/mp4Frames';
 
-export type StoryboardFormat = 'png' | 'jpeg' | 'pdf' | 'all';
+export type StoryboardFormat = 'png' | 'jpeg' | 'pdf' | 'html' | 'all';
 export interface StoryboardOptions { format?: StoryboardFormat; perPage?: number; pageRatio?: string }
 export interface StoryboardSample {
     shotId: number; frameIndex: number; pts: number; rawPts: number;
@@ -20,7 +20,7 @@ let fontLoading: Promise<void> | undefined;
 
 export function storyboardOptions(options: StoryboardOptions = {}) {
     const format = options.format ?? 'png', perPage = options.perPage ?? 15, inputRatio = options.pageRatio ?? 'auto';
-    if (!['png', 'jpeg', 'pdf', 'all'].includes(format)) throw new Error('请选择 png、jpeg、pdf 或 all。');
+    if (!['png', 'jpeg', 'pdf', 'html', 'all'].includes(format)) throw new Error('请选择 png、jpeg、pdf、html 或 all。');
     if (!Number.isInteger(perPage) || perPage < 1 || perPage > 60) throw new Error('每页镜头数必须为 1–60 的整数。');
     if (typeof inputRatio !== 'string') throw new Error('页面比例须为 auto 或 W:H。');
     const text = inputRatio.trim();
@@ -122,11 +122,35 @@ function drawFrame(ctx: CanvasRenderingContext2D, frame: VideoFrame, index: numb
 
 async function encoded(canvas: HTMLCanvasElement, type: 'image/png' | 'image/jpeg') {
     const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error('分镜页编码失败。')), type, .94));
-    // Only the current page crosses the browser boundary. Source frames are not retained.
+    // Each image is sent separately, never as a full-film array.
     const bytes = new Uint8Array(await blob.arrayBuffer());
     let binary = '';
     for (let offset = 0; offset < bytes.length; offset += 32768) binary += String.fromCharCode(...bytes.subarray(offset, offset + 32768));
     return btoa(binary);
+}
+
+// Snapshot the verified presentation frame before the decoder closes it.
+// The contact sheet and the small index preview never feed the original PNG.
+async function saveOriginal(frame: VideoFrame, ordinal: number) {
+    const send = (window as unknown as {writeStoryboardFrame: (i:number, png:string, thumb:string) => Promise<void>}).writeStoryboardFrame;
+    const canvas = document.createElement('canvas');
+    canvas.width = frame.displayWidth;
+    canvas.height = frame.displayHeight;
+    const ctx = canvas.getContext('2d', {alpha:false});
+    if (!ctx) throw new Error('无法创建原尺寸画布。');
+    ctx.drawImage(frame, 0, 0, canvas.width, canvas.height);
+    const preview = document.createElement('canvas');
+    const scale = Math.min(1, 540 / Math.max(canvas.width,canvas.height));
+    preview.width = Math.max(1,Math.round(canvas.width * scale));
+    preview.height = Math.max(1,Math.round(canvas.height * scale));
+    const small = preview.getContext('2d',{alpha:false});
+    if (!small) throw new Error('无法生成分镜预览。');
+    small.imageSmoothingQuality = 'high';
+    small.drawImage(canvas, 0, 0, preview.width, preview.height);
+    const thumb = preview.toDataURL('image/jpeg', .82).split(',')[1];
+    const png = await encoded(canvas, 'image/png');
+    canvas.width = preview.width = 0;
+    await send(ordinal, png, thumb);
 }
 
 export async function renderStoryboard(file: File, json: FilmResult, format: StoryboardFormat, sink: StoryboardSink, options: StoryboardOptions = {}) {
@@ -160,10 +184,13 @@ export async function renderStoryboard(file: File, json: FilmResult, format: Sto
             if (target && frameIndex === target.frameIndex) {
                 const { shot } = target;
                 if (Math.abs(pts - shot.start) > 1e-6 || pts >= shot.end || !frame.displayWidth || !frame.displayHeight) throw new Error(`镜头 ${shot.id} 的解码首帧与切点不一致。`);
-                drawFrame(sheet.ctx, frame, next % perPage, shot, page);
+                const original = saveOriginal(frame, next + 1);
+                original.catch(() => {});
+                pending.push(original);
+                if (format !== 'html') drawFrame(sheet.ctx, frame, next % perPage, shot, page);
                 samples.push({ shotId: shot.id, frameIndex, pts, rawPts: frame.timestamp / 1e6, start: shot.start, end: shot.end, sourceWidth: frame.displayWidth, sourceHeight: frame.displayHeight });
                 next++;
-                if (next % perPage === 0 || next === targets.length) {
+                if (format !== 'html' && (next % perPage === 0 || next === targets.length)) {
                     finishPage(Math.ceil(next / perPage), sheet.canvas);
                     if (next < targets.length) sheet = newPage(page);
                 }
