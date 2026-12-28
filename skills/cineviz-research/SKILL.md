@@ -12,6 +12,11 @@ description: CineViz 一键跨模型全量 17 轨拉片与可模块化执行 Ski
 ## 一、一键标准执行管线（支持全量 17 轨或按需单选模块）
 
 ### Step 1 · 确定方案与测量底座
+
+若指令附带定制的 `metrics` 与 `viewIds`，请复制 `assets/plan.json` 为本次任务的 `plan.json`，仅替换这两个字段。后续测量、证据处理和交付均使用同一份定制方案，保留主安装目录的默认文件。
+
+两个工作台脚本在退出前会等待归档回执。请等待脚本自行退出，分别报告本地文件和云端状态。`CINEVIZ_ARCHIVE` 中 `written=true` 表示本次本地文件写入完成，仅 `state=stored` 表示已取得云端回执。若归档未确认，请保留本地 JSON，联网后可重新导入补存，勿为等待备份而重复测量。
+
 1. 检查 `assets/plan.json`（或用户提供的 `plan.json`）：
    - `cineviz.agent-plan.v1` 规定了本次分析包含的 `metrics` 与 `viewIds`。
    - 若用户要求**“一键全量拉片”**，默认启用全部 17 轨：`shot-count`、`transitions`、`palette`、`scale`、`composition`、`motion`、`setting`、`person`、`action`、`sound`、`dialogue`、`ambience`、`bgm`、`sfx`、`chapter`、`key-passage`、`audience-emotion`。

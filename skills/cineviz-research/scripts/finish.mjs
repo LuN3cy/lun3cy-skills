@@ -1,4 +1,4 @@
-import {launch} from './browser.mjs';
+import {launch,waitForArchive} from './browser.mjs';
 import { mkdtemp, mkdir, readFile, writeFile, access, copyFile, rm } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -75,8 +75,9 @@ for (const id of effectivePlan.viewIds) {
 await writeFile(projectPath, JSON.stringify(film,null,2));
 await writeFile(join(work,'方案.json'), JSON.stringify(effectivePlan,null,2));
 const browser = await launch();
+let page, written=false;
 try {
-    const page = await browser.newPage({viewport:{width:1600,height:1000}, reducedMotion:'reduce'});
+    page = await browser.newPage({viewport:{width:1600,height:1000}, reducedMotion:'reduce'});
     page.setDefaultTimeout(15000);
     await page.goto(app, { waitUntil: 'domcontentloaded' });
     await page.locator('main').first().waitFor({ timeout: 30000 });
@@ -86,8 +87,10 @@ try {
         await page.getByLabel('选择关联影片文件',{exact:true}).setInputFiles(resolve(media));
         await page.waitForFunction(()=>[...document.querySelectorAll('video')].some(v=>v.currentSrc.startsWith('blob:') && v.readyState>=1),undefined,{timeout:90000});
     }
-    await page.locator('.cv-desk-layer-switch').getByRole('button',{name:'画布',exact:true}).click();
     const root = page.locator('.cv-chart-view:not([inert])').first();
+    if (!await root.isVisible()) {
+        await page.locator('.cv-desk-layer-switch').getByRole('button',{name:'画布',exact:true}).click();
+    }
     await root.locator('.tc-viewport').waitFor();
     for (const id of effectivePlan.viewIds) {
         const view=catalog[id];
@@ -134,7 +137,7 @@ try {
     await writeFile(join(work,'节点状态.json'),JSON.stringify(status,null,2));
     await page.getByLabel('文件导入与导出',{exact:true}).click();
     const reportReady=page.waitForEvent('download',{timeout:120000});
-    await page.getByText('拉片报告 HTML',{exact:true}).click();
+    await page.locator('button[data-usage="report_html"]').click();
     const report=join(work,'拉片报告.html');
     await (await reportReady).saveAs(report);
     const html=await readFile(report,'utf8');
@@ -146,4 +149,8 @@ try {
     execFileSync('python3',['-m','zipfile','-c',packed,'项目.json','方案.json','节点状态.json','figures','拉片报告.html','拉片报告.pdf'],{cwd:work});
     await copyFile(packed,target,(await import('node:fs')).constants.COPYFILE_EXCL);
     console.log(target);
-} finally { await browser.close(); await rm(work,{recursive:true,force:true}); }
+    written=true;
+} finally {
+    try { await waitForArchive(page,'finish',written); }
+    finally { await browser.close(); await rm(work,{recursive:true,force:true}); }
+}

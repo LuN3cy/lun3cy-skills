@@ -227,7 +227,7 @@ export function filmReport(film, figures = []) {
     const chapter=(id,title,parts)=>section(id,title,'<div class="paper-flow">'+(parts.join('') || '<p>当前项目尚无该层数据。</p>')+'</div>');
     const plotted=(chapter('measurement','计量层',layers.measurement)+chapter('interpretation','解释层',layers.interpretation))
         .replaceAll('<b data-figure-number></b>',()=>'<b>图 '+(++count)+'</b>');
-    const facts = [['片长',clock(film.source.duration)],['画幅',film.source.width && film.source.height ? film.source.width+' × '+film.source.height : '未记录'],['原片镜头',film.shots.length+' 镜'],['轨道',tracks.length+' 条'],['图表',count+' 幅']];
+    const facts = [['片长',clock(film.source.duration)],['画幅',film.source.width && film.source.height ? film.source.width+' × '+film.source.height : '未记录'],[film.detection?.originalCuts?'当前切分':'原片镜头',film.shots.length+' 镜'],['轨道',tracks.length+' 条'],['图表',count+' 幅']];
     const exclusions=[film.scope?.intro,film.scope?.outro].filter(r=>r?.excluded);
     const scopeNote=exclusions.length ? '<p class="content-scope">图表排除 '+exclusions.map(r=>clock(r.start)+'–'+clock(r.end)).join('、')+'。叙事与声音时间轴、逐镜表及标注明细均使用原片时码。</p>' : '';
     const title=esc(film.title),toc = '<nav class="toc-links" aria-label="章节"></nav>';
